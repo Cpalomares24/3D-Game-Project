@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 5098021306575085924}
   - component: {fileID: 1351289358630367162}
   - component: {fileID: 1806033499091132257}
-  - component: {fileID: 1903840658095288437}
   - component: {fileID: 5599052012882737572}
   - component: {fileID: 5046161494138168585}
+  - component: {fileID: 2476440583474287578}
   m_Layer: 0
   m_Name: BasicEnemy
   m_TagString: Untagged
@@ -156,19 +156,6 @@ MonoBehaviour:
   target: {fileID: 0}
   stoppingDistance: 2
   moveSpeed: 3.5
---- !u!114 &1903840658095288437
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5137461773302621569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 50
 --- !u!114 &5599052012882737572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,3 +184,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e342b251edb8147cb8fc6deeecf17096, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDeath
+--- !u!114 &2476440583474287578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5137461773302621569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d2255562f244b7fb85c7da54723172, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
