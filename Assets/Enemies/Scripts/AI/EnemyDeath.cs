@@ -43,4 +43,14 @@ public class EnemyDeath : MonoBehaviour
         if (Application.isPlaying)
             health.TakeDamage(9999f);
     }
+
+
+    // Allows us to test the health bar without player combat.
+    // Available in the component's Inspector menu during Play Mode.
+    [ContextMenu("Take 10 Damage (Play Mode)")]
+    private void TestDamage()
+    {
+        if (Application.isPlaying)
+            health.TakeDamage(10f);
+    }
 }
