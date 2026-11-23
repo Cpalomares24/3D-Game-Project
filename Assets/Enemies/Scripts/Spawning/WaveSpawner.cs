@@ -13,6 +13,12 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Health playerTarget;
     [SerializeField] private Transform enemyContainer;
+    [Tooltip("Temporary capture point used to test enemy targeting.")]
+    [SerializeField] private Health objectiveTarget;
+
+    // The target currently assigned to spawned enemies.
+    private Health currentEnemyTarget;
+
 
     [Header("Wave Settings")]
     [SerializeField] private int totalWaves = 3;
@@ -57,6 +63,11 @@ public class WaveSpawner : MonoBehaviour
             );
             yield break;
         }
+
+
+        // Enemies initially attack the player until a different
+        // target is assigned by the game or our testing controls.
+        currentEnemyTarget = playerTarget;
 
         // Go through each wave until they are all completed
         // or the player is defeated.
@@ -177,11 +188,17 @@ public class WaveSpawner : MonoBehaviour
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
             EnemyAttack attack = enemy.GetComponent<EnemyAttack>();
             Health health = enemy.GetComponent<Health>();
+            
+            // New enemies use the currently selected target.
+            // If that target is unavailable, they attack the player.
+            Health assignedTarget =
+                currentEnemyTarget != null && !currentEnemyTarget.IsDead
+                    ? currentEnemyTarget
+                    : playerTarget;
 
-            // Assign the dummy player as the movement and attack target.
-            // Later, this can be changed to captured objectives.
-            ai.SetTarget(playerTarget.transform);
-            attack.SetTarget(playerTarget);
+            ai.SetTarget(assignedTarget.transform);
+            attack.SetTarget(assignedTarget);
+
 
             // Count the enemy and listen for its death.
             // This allows the spawner to know when the wave is cleared.
@@ -211,5 +228,63 @@ public class WaveSpawner : MonoBehaviour
         Debug.Log(
             $"Enemies remaining: {enemiesAlive}"
         );
+    }
+
+
+    // Changes the target for existing enemies and future spawns.
+    // The capture-point system can call this method later.
+    public void SetWaveTarget(Health newTarget)
+    {
+        if (newTarget == null || newTarget.IsDead)
+            return;
+
+        currentEnemyTarget = newTarget;
+
+        // Update every active enemy managed by this spawner.
+        foreach (EnemyAI ai in
+            enemyContainer.GetComponentsInChildren<EnemyAI>())
+        {
+            EnemyAttack attack = ai.GetComponent<EnemyAttack>();
+            Health enemyHealth = ai.GetComponent<Health>();
+
+            // Dead enemies should not receive new targets.
+            if (enemyHealth != null && enemyHealth.IsDead)
+                continue;
+
+            ai.SetTarget(newTarget.transform);
+
+            if (attack != null)
+                attack.SetTarget(newTarget);
+        }
+
+        Debug.Log($"Enemies now targeting: {newTarget.name}");
+    }
+
+    // These Inspector commands let us test targeting
+    // without needing the completed capture-point system.
+    [ContextMenu("Target Capture Point (Play Mode)")]
+    private void TestTargetObjective()
+    {
+        if (Application.isPlaying)
+            SetWaveTarget(objectiveTarget);
+    }
+
+    [ContextMenu("Target Player (Play Mode)")]
+    private void TestTargetPlayer()
+    {
+        if (Application.isPlaying)
+            SetWaveTarget(playerTarget);
+    }
+
+    // Return enemies to the player when their objective
+    // is destroyed or reaches zero health.
+    private void Update()
+    {
+        if (currentEnemyTarget == null ||
+            currentEnemyTarget == playerTarget)
+            return;
+
+        if (currentEnemyTarget.IsDead)
+            SetWaveTarget(playerTarget);
     }
 }
