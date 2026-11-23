@@ -4,9 +4,13 @@
 
 ## Name Of Group Members
 Chris Palomares - Enemy AI & Waves
+
 Jason Pham - Map, UI & Game Flow
+
 Edwin Vega - Player & Combat
+
 Brandon Nguyen - Boss AI
+
 Evan Renfro - Capture Points & Upgrades
 
 ## Description Of Current Target For The Game
