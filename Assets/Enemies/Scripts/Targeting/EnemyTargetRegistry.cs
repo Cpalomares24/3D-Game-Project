@@ -81,6 +81,12 @@ public class EnemyTargetRegistry : MonoBehaviour
         activeCapturePoint = point;
     }
 
+    // Clears the active capture point when capturing ends or is cancelled.
+    public void ClearActiveCapturePoint(Health point)
+    {
+        if (activeCapturePoint == point)
+            activeCapturePoint = null;
+    }
     // Called when the player successfully captures a point.
     public void RegisterCapturedPoint(Health point)
     {

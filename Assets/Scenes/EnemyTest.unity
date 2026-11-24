@@ -132,9 +132,11 @@ GameObject:
   - component: {fileID: 30273459}
   - component: {fileID: 30273458}
   - component: {fileID: 30273461}
+  - component: {fileID: 30273462}
+  - component: {fileID: 30273463}
   m_Layer: 0
   m_Name: DummyPlayer
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -246,7 +248,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 1000
+  maxHealth: 100
+--- !u!54 &30273462
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30273456}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &30273463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30273456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 360833a0eec2fd8449af64da1dfa25fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementTest
+  moveSpeed: 5
 --- !u!1 &97970746
 GameObject:
   m_ObjectHideFlags: 0
@@ -585,12 +627,13 @@ MonoBehaviour:
   playerTarget: {fileID: 30273461}
   enemyContainer: {fileID: 492687082}
   targetRegistry: {fileID: 1983259429}
-  spawnMode: 0
+  spawnMode: 2
   totalWaves: 3
   startingEnemies: 2
   enemiesAddedPerWave: 1
   spawnInterval: 1
   timeBetweenWaves: 3
+  timedSpawnInterval: 3
   maxAliveEnemies: 8
   spawnRadius: 12
   minimumSpawnDistance: 5
@@ -980,12 +1023,13 @@ MonoBehaviour:
   playerTarget: {fileID: 30273461}
   enemyContainer: {fileID: 1452874240}
   targetRegistry: {fileID: 1983259429}
-  spawnMode: 0
+  spawnMode: 2
   totalWaves: 3
   startingEnemies: 2
   enemiesAddedPerWave: 1
   spawnInterval: 1
   timeBetweenWaves: 3
+  timedSpawnInterval: 3
   maxAliveEnemies: 8
   spawnRadius: 12
   minimumSpawnDistance: 5
@@ -1001,8 +1045,10 @@ GameObject:
   - component: {fileID: 1101831220}
   - component: {fileID: 1101831219}
   - component: {fileID: 1101831218}
-  - component: {fileID: 1101831221}
   - component: {fileID: 1101831222}
+  - component: {fileID: 1101831224}
+  - component: {fileID: 1101831223}
+  - component: {fileID: 1101831225}
   m_Layer: 0
   m_Name: DummyCapturePoint_A
   m_TagString: Untagged
@@ -1040,7 +1086,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1103,18 +1149,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1101831215}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1101831221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101831215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3627378d3e9c64c91a6e6465f4baf8d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DummyObjectiveDeath
 --- !u!114 &1101831222
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1127,7 +1161,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 200
+--- !u!114 &1101831223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101831215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c283d89ef8649e3a9a2ae11c190e6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaptureEnemyIntegration
+  targetRegistry: {fileID: 1983259429}
+  waveSpawner: {fileID: 1980926563}
+--- !u!114 &1101831224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101831215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9f15d8dd5438c640bed26f786336c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CapturePoint
+  captureTimeRequired: 20
+--- !u!114 &1101831225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101831215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd738623ae9a64fa930f528b904a82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrade
+  movementSpeedBonus: 3
 --- !u!1 &1445851616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1357,6 +1431,7 @@ MonoBehaviour:
   enemiesAddedPerWave: 1
   spawnInterval: 1
   timeBetweenWaves: 3
+  timedSpawnInterval: 3
   maxAliveEnemies: 8
   spawnRadius: 12
   minimumSpawnDistance: 5
@@ -1372,8 +1447,10 @@ GameObject:
   - component: {fileID: 1540956955}
   - component: {fileID: 1540956954}
   - component: {fileID: 1540956953}
-  - component: {fileID: 1540956951}
   - component: {fileID: 1540956956}
+  - component: {fileID: 1540956959}
+  - component: {fileID: 1540956958}
+  - component: {fileID: 1540956960}
   m_Layer: 0
   m_Name: DummyCapturePoint_B
   m_TagString: Untagged
@@ -1396,18 +1473,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 974032125}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1540956951
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1540956949}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3627378d3e9c64c91a6e6465f4baf8d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DummyObjectiveDeath
 --- !u!65 &1540956953
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1423,7 +1488,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1498,7 +1563,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 200
+--- !u!114 &1540956958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540956949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c283d89ef8649e3a9a2ae11c190e6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaptureEnemyIntegration
+  targetRegistry: {fileID: 1983259429}
+  waveSpawner: {fileID: 993846524}
+--- !u!114 &1540956959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540956949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9f15d8dd5438c640bed26f786336c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CapturePoint
+  captureTimeRequired: 20
+--- !u!114 &1540956960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540956949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd738623ae9a64fa930f528b904a82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrade
+  movementSpeedBonus: 3
 --- !u!1 &1661501069
 GameObject:
   m_ObjectHideFlags: 0
@@ -1511,8 +1616,10 @@ GameObject:
   - component: {fileID: 1661501075}
   - component: {fileID: 1661501074}
   - component: {fileID: 1661501073}
-  - component: {fileID: 1661501071}
   - component: {fileID: 1661501076}
+  - component: {fileID: 1661501078}
+  - component: {fileID: 1661501077}
+  - component: {fileID: 1661501079}
   m_Layer: 0
   m_Name: DummyCapturePoint_C
   m_TagString: Untagged
@@ -1535,18 +1642,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 974032125}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1661501071
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1661501069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3627378d3e9c64c91a6e6465f4baf8d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DummyObjectiveDeath
 --- !u!65 &1661501073
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1562,7 +1657,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1637,7 +1732,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 200
+--- !u!114 &1661501077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661501069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c283d89ef8649e3a9a2ae11c190e6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaptureEnemyIntegration
+  targetRegistry: {fileID: 1983259429}
+  waveSpawner: {fileID: 628377420}
+--- !u!114 &1661501078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661501069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9f15d8dd5438c640bed26f786336c71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CapturePoint
+  captureTimeRequired: 20
+--- !u!114 &1661501079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661501069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd738623ae9a64fa930f528b904a82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrade
+  movementSpeedBonus: 3
 --- !u!1 &1758691669
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,12 +1852,13 @@ MonoBehaviour:
   playerTarget: {fileID: 30273461}
   enemyContainer: {fileID: 1758691670}
   targetRegistry: {fileID: 1983259429}
-  spawnMode: 0
+  spawnMode: 2
   totalWaves: 3
   startingEnemies: 2
   enemiesAddedPerWave: 1
   spawnInterval: 1
   timeBetweenWaves: 3
+  timedSpawnInterval: 3
   maxAliveEnemies: 8
   spawnRadius: 12
   minimumSpawnDistance: 5
@@ -1770,11 +1906,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc937e74d04d4ada8996556f70758a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTargetRegistry
-  currentPhase: 1
+  currentPhase: 0
   activeCapturePoint: {fileID: 0}
-  capturedPoints:
-  - {fileID: 0}
-  - {fileID: 0}
+  capturedPoints: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
