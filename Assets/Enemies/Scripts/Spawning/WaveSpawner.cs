@@ -1,20 +1,32 @@
 
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-// Spawns enemies in increasingly difficult waves.
-// Waves start when another system calls StartWaves(), rather
-// than automatically starting when the scene loads.
-// Each spawned enemy chooses its own target through EnemyTargeting.
+// Spawns enemies for capture-point defense and boss fights.
+// Capture waves progress when enemies are defeated, while boss
+// reinforcements spawn repeatedly until another system stops them.
+// Each enemy selects targets through EnemyTargeting.
 public class WaveSpawner : MonoBehaviour
 {
+    public enum SpawnMode
+    {
+        CaptureDefense,
+        BossReinforcements
+    }
+
     [Header("References")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Health playerTarget;
     [SerializeField] private Transform enemyContainer;
     [SerializeField] private EnemyTargetRegistry targetRegistry;
+
+    [Header("Spawner Mode")]
+    [Tooltip("Capture waves or ongoing boss reinforcements.")]
+    [SerializeField] private SpawnMode spawnMode =
+        SpawnMode.CaptureDefense;
 
     [Header("Wave Settings")]
     [SerializeField] private int totalWaves = 3;
@@ -23,23 +35,29 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] private float spawnInterval = 1f;
     [SerializeField] private float timeBetweenWaves = 3f;
 
+    [Header("Boss Reinforcements")]
+    [Tooltip("Maximum number of living enemies from this spawner.")]
+    [SerializeField] private int maxAliveEnemies = 8;
+
     [Header("Spawn Area")]
     [SerializeField] private float spawnRadius = 12f;
     [SerializeField] private float minimumSpawnDistance = 5f;
 
+    private readonly List<Health> activeEnemies = new();
+
+    private Coroutine waveRoutine;
     private int currentWave;
-    private int enemiesAlive;
     private bool wavesRunning;
     private bool wavesCompleted;
 
     public bool IsRunning => wavesRunning;
 
-    // Other systems can subscribe to this event to know
-    // when the player has successfully completed all waves.
+    // GameManager and capture points can listen for the end
+    // of a complete capture-defense sequence.
     public event Action OnWavesCompleted;
 
-    // Called by capture points or GameManager to start the waves.
-    // Prevents the same spawner from starting multiple times.
+    // Starts this spawner when activated by another system.
+    // Prevents duplicate starts and repeated completed captures.
     public void StartWaves()
     {
         if (wavesRunning || wavesCompleted)
@@ -53,12 +71,39 @@ public class WaveSpawner : MonoBehaviour
 
         wavesRunning = true;
         currentWave = 0;
-        enemiesAlive = 0;
 
-        StartCoroutine(RunWaves());
+        waveRoutine = StartCoroutine(RunWaves());
     }
 
-    // Checks references before attempting to spawn enemies.
+    // Stops further spawning, such as when the boss is defeated.
+    // Existing enemies remain until removed separately.
+    public void StopWaves()
+    {
+        wavesRunning = false;
+
+        if (waveRoutine != null)
+        {
+            StopCoroutine(waveRoutine);
+            waveRoutine = null;
+        }
+
+        Debug.Log($"{name}: Wave spawning stopped.");
+    }
+
+    // Optional cleanup when a level ends.
+    // Removes only enemies created by this spawner.
+    public void ClearRemainingEnemies()
+    {
+        foreach (Health enemy in activeEnemies)
+        {
+            if (enemy != null)
+                Destroy(enemy.gameObject);
+        }
+
+        activeEnemies.Clear();
+    }
+
+    // Make sure the prefab and scene references are ready.
     private bool ValidateSetup()
     {
         if (enemyPrefab == null ||
@@ -66,9 +111,7 @@ public class WaveSpawner : MonoBehaviour
             enemyContainer == null ||
             targetRegistry == null)
         {
-            Debug.LogError(
-                "WaveSpawner: Missing required references!"
-            );
+            Debug.LogError($"{name}: Missing spawner references.");
             return false;
         }
 
@@ -79,7 +122,7 @@ public class WaveSpawner : MonoBehaviour
             enemyPrefab.GetComponent<Health>() == null)
         {
             Debug.LogError(
-                "WaveSpawner: Enemy prefab is missing components!"
+                $"{name}: Enemy prefab is missing components."
             );
             return false;
         }
@@ -87,71 +130,112 @@ public class WaveSpawner : MonoBehaviour
         return true;
     }
 
-    // Runs the wave sequence and waits for enemies to be defeated.
+    // Runs the appropriate wave sequence based on the mode.
     private IEnumerator RunWaves()
+    {
+        if (spawnMode == SpawnMode.CaptureDefense)
+            yield return RunCaptureWaves();
+        else
+            yield return RunBossReinforcements();
+
+        waveRoutine = null;
+    }
+
+    // Capture waves wait for all enemies to be defeated
+    // before starting the next wave.
+    private IEnumerator RunCaptureWaves()
     {
         for (int wave = 1; wave <= totalWaves; wave++)
         {
-            if (playerTarget == null || playerTarget.IsDead)
-            {
-                StopWaves();
-                yield break;
-            }
+            if (!CanContinue())
+                break;
 
             currentWave = wave;
 
-            // Increase the enemy count each wave.
-            // Defaults: Wave 1 = 2, Wave 2 = 3, Wave 3 = 4.
             int enemyCount = startingEnemies +
                 (wave - 1) * enemiesAddedPerWave;
 
-            yield return StartCoroutine(SpawnWave(enemyCount));
+            Debug.Log($"Starting capture wave {currentWave}");
 
-            // Wait for every enemy to die or for the player to lose.
+            yield return SpawnBatch(enemyCount);
+
+            // Wait for the current wave to be cleared.
             yield return new WaitUntil(
-                () => enemiesAlive == 0 ||
-                playerTarget == null ||
-                playerTarget.IsDead
+                () => CountLivingEnemies() == 0 ||
+                      !CanContinue()
             );
 
-            if (playerTarget == null || playerTarget.IsDead)
-            {
-                StopWaves();
-                yield break;
-            }
+            if (!CanContinue())
+                break;
 
-            Debug.Log($"Wave {currentWave} complete!");
+            Debug.Log($"Capture wave {currentWave} complete!");
 
             if (wave < totalWaves)
                 yield return new WaitForSeconds(timeBetweenWaves);
         }
 
-        // Notify other systems that the capture-defense
-        // waves have been successfully completed.
-        wavesRunning = false;
-        wavesCompleted = true;
-
-        Debug.Log("All waves completed!");
-        OnWavesCompleted?.Invoke();
-    }
-
-    // Creates enemies one at a time during the current wave.
-    private IEnumerator SpawnWave(int enemyCount)
-    {
-        Debug.Log($"Starting Wave {currentWave}");
-
-        for (int i = 0; i < enemyCount; i++)
+        if (CanContinue() && currentWave >= totalWaves)
         {
-            if (playerTarget == null || playerTarget.IsDead)
-                yield break;
+            wavesCompleted = true;
+            wavesRunning = false;
 
-            SpawnEnemy();
-            yield return new WaitForSeconds(spawnInterval);
+            Debug.Log("All capture waves completed!");
+            OnWavesCompleted?.Invoke();
+        }
+        else
+        {
+            wavesRunning = false;
         }
     }
 
-    // Finds a walkable position, spawns an enemy, and
-    // initializes its automatic targeting system.
+    // Boss reinforcements spawn repeatedly without waiting
+    // for every enemy to die. A population limit prevents
+    // the arena from filling with unlimited enemies.
+    private IEnumerator RunBossReinforcements()
+    {
+        while (CanContinue())
+        {
+            currentWave++;
+
+            int enemyCount = startingEnemies +
+                (currentWave - 1) * enemiesAddedPerWave;
+
+            Debug.Log($"Boss reinforcement wave {currentWave}");
+
+            yield return SpawnBatch(enemyCount);
+
+            yield return new WaitForSeconds(timeBetweenWaves);
+        }
+
+        wavesRunning = false;
+        Debug.Log("Boss reinforcement spawning ended.");
+    }
+
+    // Spawns enemies individually and respects the boss
+    // reinforcement population limit.
+    private IEnumerator SpawnBatch(int enemyCount)
+    {
+        for (int i = 0; i < enemyCount; i++)
+        {
+            if (!CanContinue())
+                yield break;
+
+            if (spawnMode == SpawnMode.BossReinforcements &&
+                CountLivingEnemies() >= maxAliveEnemies)
+            {
+                yield break;
+            }
+
+            SpawnEnemy();
+
+            yield return new WaitForSeconds(
+                Mathf.Max(0.1f, spawnInterval)
+            );
+        }
+    }
+
+    // Finds a walkable spawn position and creates an enemy
+    // with automatic player/capture-point targeting.
     private void SpawnEnemy()
     {
         NavMeshAgent prefabAgent =
@@ -168,7 +252,6 @@ public class WaveSpawner : MonoBehaviour
             Vector3 desiredPosition = transform.position +
                 new Vector3(offset.x, 0f, offset.y);
 
-            // Spawn only on walkable NavMesh areas.
             if (!NavMesh.SamplePosition(
                 desiredPosition,
                 out NavMeshHit hit,
@@ -181,7 +264,6 @@ public class WaveSpawner : MonoBehaviour
             Vector3 spawnPosition = hit.position +
                 Vector3.up * prefabAgent.baseOffset;
 
-            // Keep spawned enemies organized in the Hierarchy.
             GameObject enemy = Instantiate(
                 enemyPrefab,
                 spawnPosition,
@@ -207,47 +289,58 @@ public class WaveSpawner : MonoBehaviour
                 Debug.LogError(
                     "Spawned enemy is missing required components."
                 );
+
                 Destroy(enemy);
                 return;
             }
 
-            // Each enemy independently chooses the closest
-            // valid player or capture-point target.
+            // Let each enemy independently choose its closest
+            // valid target based on the current game phase.
             targeting.Initialize(playerTarget, targetRegistry);
 
-            // Track enemy deaths to determine when
-            // the current wave has been cleared.
-            enemiesAlive++;
-            health.OnDeath += OnEnemyDefeated;
+            activeEnemies.Add(health);
 
-            Debug.Log($"Enemy spawned. Alive: {enemiesAlive}");
+            Debug.Log(
+                $"{name}: Enemy spawned. Alive: {CountLivingEnemies()}"
+            );
+
             return;
         }
 
-        Debug.LogWarning("No valid spawn position found.");
+        Debug.LogWarning($"{name}: No valid spawn position found.");
     }
 
-    // Decrease the enemy count whenever an enemy dies.
-    private void OnEnemyDefeated()
+    // Removes destroyed or defeated enemies from tracking.
+    // Also handles enemies removed by systems other than Health.
+    private int CountLivingEnemies()
     {
-        enemiesAlive = Mathf.Max(0, enemiesAlive - 1);
+        activeEnemies.RemoveAll(
+            enemy => enemy == null || enemy.IsDead
+        );
 
-        Debug.Log($"Enemies remaining: {enemiesAlive}");
+        return activeEnemies.Count;
     }
 
-    // Stop progressing through waves if the player dies.
-    private void StopWaves()
+    // Checks whether the sequence can continue safely.
+    private bool CanContinue()
     {
-        wavesRunning = false;
-        Debug.Log("Player defeated. Waves stopped.");
+        return wavesRunning &&
+               playerTarget != null &&
+               !playerTarget.IsDead;
     }
 
-    // Temporary testing command for EnemyTest.
-    // Later, Person 5 will call StartWaves() from game flow.
+    // Testing commands for the EnemyTest scene.
     [ContextMenu("Start Waves (Play Mode)")]
     private void TestStartWaves()
     {
         if (Application.isPlaying)
             StartWaves();
+    }
+
+    [ContextMenu("Stop Waves (Play Mode)")]
+    private void TestStopWaves()
+    {
+        if (Application.isPlaying)
+            StopWaves();
     }
 }
