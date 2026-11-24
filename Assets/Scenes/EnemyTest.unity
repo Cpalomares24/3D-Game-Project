@@ -243,7 +243,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 30273456}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21d2255562f244b7fb85c7da54723172, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 1000
@@ -1001,8 +1001,8 @@ GameObject:
   - component: {fileID: 1101831220}
   - component: {fileID: 1101831219}
   - component: {fileID: 1101831218}
-  - component: {fileID: 1101831217}
   - component: {fileID: 1101831221}
+  - component: {fileID: 1101831222}
   m_Layer: 0
   m_Name: DummyCapturePoint_A
   m_TagString: Untagged
@@ -1025,19 +1025,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 974032125}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1101831217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101831215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21d2255562f244b7fb85c7da54723172, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 300
 --- !u!65 &1101831218
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1128,6 +1115,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3627378d3e9c64c91a6e6465f4baf8d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyObjectiveDeath
+--- !u!114 &1101831222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101831215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &1445851616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1372,8 +1372,8 @@ GameObject:
   - component: {fileID: 1540956955}
   - component: {fileID: 1540956954}
   - component: {fileID: 1540956953}
-  - component: {fileID: 1540956952}
   - component: {fileID: 1540956951}
+  - component: {fileID: 1540956956}
   m_Layer: 0
   m_Name: DummyCapturePoint_B
   m_TagString: Untagged
@@ -1408,19 +1408,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3627378d3e9c64c91a6e6465f4baf8d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyObjectiveDeath
---- !u!114 &1540956952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1540956949}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21d2255562f244b7fb85c7da54723172, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 300
 --- !u!65 &1540956953
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1499,6 +1486,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1540956949}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1540956956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1540956949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &1661501069
 GameObject:
   m_ObjectHideFlags: 0
@@ -1511,8 +1511,8 @@ GameObject:
   - component: {fileID: 1661501075}
   - component: {fileID: 1661501074}
   - component: {fileID: 1661501073}
-  - component: {fileID: 1661501072}
   - component: {fileID: 1661501071}
+  - component: {fileID: 1661501076}
   m_Layer: 0
   m_Name: DummyCapturePoint_C
   m_TagString: Untagged
@@ -1547,19 +1547,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3627378d3e9c64c91a6e6465f4baf8d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyObjectiveDeath
---- !u!114 &1661501072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1661501069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21d2255562f244b7fb85c7da54723172, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 300
 --- !u!65 &1661501073
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1638,6 +1625,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1661501069}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1661501076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661501069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e76e2e60ac0140ed9d91bbe9f9f92b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &1758691669
 GameObject:
   m_ObjectHideFlags: 0
@@ -1771,10 +1771,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTargetRegistry
   currentPhase: 1
-  activeCapturePoint: {fileID: 1101831217}
+  activeCapturePoint: {fileID: 0}
   capturedPoints:
-  - {fileID: 1540956952}
-  - {fileID: 1661501072}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
