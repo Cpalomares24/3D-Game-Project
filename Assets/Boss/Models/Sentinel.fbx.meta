@@ -3,7 +3,27 @@ guid: 1696c329e890ca54591b57d41da982e1
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sentinel_Core
+    second: {fileID: 2100000, guid: a063eeb87966f0544904af67ffa9dbe2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sentinel_Glow
+    second: {fileID: 2100000, guid: 50dbf553a9538cf46aab2a7f2ee40749, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sentinel_Hull
+    second: {fileID: 2100000, guid: c989183876f43594e99911c5ba21dd2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sentinel_Trim
+    second: {fileID: 2100000, guid: d8b0a50e3f656914dabc2a8357f72830, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
