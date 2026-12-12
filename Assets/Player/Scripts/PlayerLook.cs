@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[DefaultExecutionOrder(-10)]
 public class PlayerLook : MonoBehaviour
 {
     [SerializeField] private float mouseSensitivity = 0.1f;
@@ -8,16 +9,25 @@ public class PlayerLook : MonoBehaviour
 
     private float yaw;
     private float pitch;
+    private int captureFrame = -1;
+    private Health health;
+
+    // The click that locks the cursor should never fire a shot.
+    public bool HasControl => isActiveAndEnabled && Application.isFocused &&
+        Cursor.lockState == CursorLockMode.Locked && captureFrame != Time.frameCount &&
+        (health == null || !health.IsDead);
 
     private void Awake()
     {
+        health = GetComponentInParent<Health>();
         yaw = transform.localEulerAngles.y;
         pitch = Mathf.DeltaAngle(0f, transform.localEulerAngles.x);
     }
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if ((health != null && health.IsDead) ||
+            (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame))
         {
             ReleaseCursor();
             return;
@@ -31,6 +41,7 @@ public class PlayerLook : MonoBehaviour
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 Cursor.lockState = CursorLockMode.Locked;
+                captureFrame = Time.frameCount;
                 Cursor.visible = false;
             }
             return;
