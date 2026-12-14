@@ -1,12 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
-// Placeholder player for the BossTest scene, so the boss can be tested
-// before the real player (Person 1) is merged in.
-//   WASD  - move
-//   Space - dash
-//   F     - deal damage to the boss
-//   R     - restore full health
+// Temporary player for BossTest so I can test the boss without the real player.
+// WASD = move, Space = dash, F = hit the boss, R = heal (or restart if dead)
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(Health))]
 public class BossTestPlayer : MonoBehaviour
@@ -44,8 +41,16 @@ public class BossTestPlayer : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || health.IsDead)
+        if (keyboard == null)
             return;
+
+        // Health can't heal a dead object, so just reload the scene
+        if (health.IsDead)
+        {
+            if (keyboard.rKey.wasPressedThisFrame)
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
+        }
 
         Vector3 input = Vector3.zero;
         if (keyboard.wKey.isPressed) input.z += 1f;

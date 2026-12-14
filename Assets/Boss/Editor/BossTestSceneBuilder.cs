@@ -7,11 +7,9 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
-// Editor menu that sets up everything the boss needs in one click:
-//   Tools > Boss > Build Test Scene
-// It creates the Sentinel materials, Animator Controller, boss prefab,
-// and the BossTest scene with a placeholder player, camera and baked NavMesh.
-// Running it again rebuilds everything from scratch.
+// Tools > Boss > Build Test Scene
+// Makes the Sentinel materials, animator, boss prefab and the BossTest scene
+// (test player, camera, baked NavMesh). Safe to run again, it rebuilds everything.
 public static class BossTestSceneBuilder
 {
     private const string ModelPath = "Assets/Boss/Models/Sentinel.fbx";

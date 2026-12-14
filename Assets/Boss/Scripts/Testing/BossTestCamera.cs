@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Simple follow camera for the BossTest scene. Keeps both the player
-// and the boss in view so attacks are easy to see when recording.
+// Follow camera for testing. Aims between the player and boss so both stay on screen.
 public class BossTestCamera : MonoBehaviour
 {
     [SerializeField] private Transform player;
