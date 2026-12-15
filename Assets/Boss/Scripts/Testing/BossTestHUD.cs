@@ -34,6 +34,6 @@ public class BossTestHUD : MonoBehaviour
             y += 30f;
         }
 
-        GUI.Label(new Rect(10, y, 900, 30), "WASD move   Space dash   F hit boss   R heal", style);
+        GUI.Label(new Rect(10, y, 900, 30), "WASD move   Space dash   Left click shoot   F hit boss   R heal", style);
     }
 }

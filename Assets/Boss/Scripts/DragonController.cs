@@ -57,7 +57,7 @@ public class DragonController : MonoBehaviour, IBoss
 
     [Header("Fire breath")]
     [SerializeField] private float fireMinRange = 7f;
-    [SerializeField] private float fireMaxRange = 24f;
+    [SerializeField] private float fireMaxRange = 20f;
     [SerializeField] private float fireChargeTime = 1.4f;
     [SerializeField] private float fireStart = 0.83f;
     [SerializeField] private float fireEnd = 2f;
@@ -89,6 +89,8 @@ public class DragonController : MonoBehaviour, IBoss
     [SerializeField] private float heartMultiplier = 4f;
     [SerializeField] private float stunnedMultiplier = 1.5f;
     [SerializeField] private float stunDuration = 4f;
+    [Tooltip("How far into the death clip it freezes while stunned.")]
+    [SerializeField] private float slumpTime = 1.2f;
     [SerializeField] private Light heartGlow;
 
     [Header("Phases")]
@@ -423,7 +425,7 @@ public class DragonController : MonoBehaviour, IBoss
 
         // glow builds up while it charges
         float charge = Mathf.Clamp01(stateTime / FireChargeTime);
-        SetGlow(throatGlow, Mathf.Lerp(2f, 14f, charge) * (1f + 0.15f * Mathf.Sin(Time.time * 30f)));
+        SetGlow(throatGlow, Mathf.Lerp(2f, 10f, charge) * (1f + 0.15f * Mathf.Sin(Time.time * 30f)));
 
         if (stateTime >= FireChargeTime)
         {
@@ -448,7 +450,6 @@ public class DragonController : MonoBehaviour, IBoss
 
         if (breathing)
         {
-            AimFire();
             if (fireEffect != null && !fireEffect.isPlaying)
                 fireEffect.Play();
 
@@ -564,10 +565,7 @@ public class DragonController : MonoBehaviour, IBoss
         // drop back down to the ground inside the arena, then stay stunned
         transform.position = KeepInArena(transform.position);
         if (stateTime >= 0.5f)
-        {
             state = State.Stunned;
-            Play("Idle", 0.5f);
-        }
     }
 
     private void Land()
@@ -591,7 +589,7 @@ public class DragonController : MonoBehaviour, IBoss
     {
         // chest plates open between 0.4 and 1.8 seconds into the roar
         chestOpen = stateTime >= 0.4f && stateTime <= 1.8f;
-        SetGlow(heartGlow, chestOpen ? 10f + 3f * Mathf.Sin(Time.time * 12f) : 0f);
+        SetGlow(heartGlow, chestOpen ? 7f + 2f * Mathf.Sin(Time.time * 12f) : 0f);
         if (!chestOpen && stateTime > 1.8f)
             hint = "";
 
@@ -609,19 +607,16 @@ public class DragonController : MonoBehaviour, IBoss
     private void Stun(string message)
     {
         StopFire();
-        Begin(State.Stunned, "Hit");
+        // slumps down using the start of the death clip, UpdateStun holds it there
+        Begin(State.Stunned, "Death");
         hint = message;
-        Invoke(nameof(SettleStun), 0.5f);
-    }
-
-    private void SettleStun()
-    {
-        if (state == State.Stunned)
-            Play("Idle", 0.4f);
     }
 
     private void UpdateStun()
     {
+        if (animator != null && stateTime >= slumpTime)
+            animator.speed = 0f;
+
         if (stateTime >= stunDuration)
         {
             hint = "";
@@ -659,8 +654,10 @@ public class DragonController : MonoBehaviour, IBoss
 
     private void Play(string clip, float fade)
     {
-        if (animator != null)
-            animator.CrossFadeInFixedTime(clip, fade);
+        if (animator == null)
+            return;
+        animator.speed = 1f;   // a stun pauses it
+        animator.CrossFadeInFixedTime(clip, fade);
     }
 
     private bool HasTarget()
@@ -714,9 +711,27 @@ public class DragonController : MonoBehaviour, IBoss
 
     private Vector3 FireDirection()
     {
-        // the breath goes out along the snout, tilted down toward the ground ahead
-        Vector3 along = head != null ? (MouthPosition() - head.position).normalized : transform.forward;
-        return (along + Vector3.down * 0.35f).normalized;
+        // straight ahead, angled down so it reaches the floor near the end of its range
+        Vector3 ahead = transform.forward * (fireReach * 0.85f);
+        float height = MouthPosition().y - transform.position.y;
+        return (ahead + Vector3.down * Mathf.Max(0f, height - 0.5f)).normalized;
+    }
+
+    // Runs after the animation. The breath clip drops the snout toward the floor,
+    // so turn the head to point where the fire is actually going.
+    private void LateUpdate()
+    {
+        if (state != State.FireBreath || head == null)
+            return;
+
+        float blendIn = Mathf.InverseLerp(fireStart - 0.3f, fireStart, stateTime);
+        float blendOut = Mathf.InverseLerp(fireDuration, fireEnd, stateTime);
+        float weight = Mathf.SmoothStep(0f, 1f, Mathf.Min(blendIn, blendOut));
+
+        Vector3 snout = MouthPosition() - head.position;
+        Quaternion turn = Quaternion.FromToRotation(snout, FireDirection());
+        head.rotation = Quaternion.Slerp(Quaternion.identity, turn, weight) * head.rotation;
+        AimFire();
     }
 
     private void AimFire()
@@ -775,6 +790,10 @@ public class DragonController : MonoBehaviour, IBoss
             return;
         light.intensity = intensity;
         light.enabled = intensity > 0.01f;
+
+        // the glowing spot on the skin shows and hides with its light
+        foreach (Renderer spot in light.GetComponentsInChildren<Renderer>(true))
+            spot.enabled = light.enabled;
     }
 
     private Transform FindBone(string boneName)

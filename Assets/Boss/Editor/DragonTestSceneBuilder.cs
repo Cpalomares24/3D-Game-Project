@@ -114,9 +114,11 @@ public static class DragonTestSceneBuilder
         AddHitZones(model.transform, dragon);
 
         // throat glows before fire breath, chest glows while the heart is exposed
-        Light throat = AddGlow(FindBone(model.transform, "Neck3"), "ThroatGlow", new Color(1f, 0.45f, 0.1f), 7f);
-        Light heart = AddGlow(FindBone(model.transform, "Chest"), "HeartGlow", new Color(1f, 0.2f, 0.1f), 9f);
-        heart.transform.localPosition += heart.transform.parent.InverseTransformVector(root.transform.forward * 1.2f);
+        // positions are in Blender coordinates, just in front of the skin
+        Light throat = AddGlow(model.transform, "Neck3", "ThroatGlow", new Vector3(0f, -4.3f, 6f),
+            new Vector3(0.9f, 1.5f, 0.7f), new Color(1f, 0.45f, 0.1f), 6f);
+        Light heart = AddGlow(model.transform, "Chest", "HeartGlow", new Vector3(0f, -3.3f, 3.4f),
+            new Vector3(1.3f, 1.3f, 0.8f), new Color(1f, 0.25f, 0.08f), 7f);
         SetObject(dragon, "throatGlow", throat);
         SetObject(dragon, "heartGlow", heart);
 
@@ -206,16 +208,48 @@ public static class DragonTestSceneBuilder
         }
     }
 
-    private static Light AddGlow(Transform bone, string name, Color color, float range)
+    // A glowing spot on the skin plus a light floating in front of it.
+    // The light can't sit inside the body or it wouldn't light the outside.
+    private static Light AddGlow(Transform model, string boneName, string name, Vector3 blenderSpot,
+        Vector3 spotSize, Color color, float range)
     {
+        Transform bone = FindBone(model, boneName);
+        Vector3 spotPosition = FromBlender(model, blenderSpot);
+
         var glow = new GameObject(name).AddComponent<Light>();
-        glow.transform.SetParent(bone, false);
+        glow.transform.SetPositionAndRotation(spotPosition + model.forward * 1.5f, model.rotation);
+        glow.transform.SetParent(bone, true);
         glow.type = LightType.Point;
         glow.color = color;
         glow.range = range;
         glow.intensity = 0f;
         glow.enabled = false;
+
+        GameObject spot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        spot.name = name + "Spot";
+        Object.DestroyImmediate(spot.GetComponent<Collider>());
+        spot.transform.SetPositionAndRotation(spotPosition, model.rotation);
+        spot.transform.localScale = spotSize;
+        spot.transform.SetParent(glow.transform, true);
+        Renderer renderer = spot.GetComponent<Renderer>();
+        renderer.sharedMaterial = GlowMaterial(name, color);
+        renderer.shadowCastingMode = ShadowCastingMode.Off;
+        renderer.enabled = false;
         return glow;
+    }
+
+    private static Material GlowMaterial(string name, Color color)
+    {
+        string path = "Assets/Boss/Materials/" + name + ".mat";
+        Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat == null)
+        {
+            mat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            AssetDatabase.CreateAsset(mat, path);
+        }
+        mat.SetColor("_BaseColor", color * 2f);   // above 1 so bloom picks it up
+        EditorUtility.SetDirty(mat);
+        return mat;
     }
 
     private static ParticleSystem CreateFireEffect(Transform root)
@@ -229,7 +263,7 @@ public static class DragonTestSceneBuilder
         main.playOnAwake = false;
         main.loop = true;
         main.duration = 1f;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(0.55f, 0.8f);
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.65f, 0.85f);
         main.startSpeed = new ParticleSystem.MinMaxCurve(18f, 24f);
         main.startSize = new ParticleSystem.MinMaxCurve(0.8f, 1.4f);
         main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
@@ -355,6 +389,7 @@ public static class DragonTestSceneBuilder
         cameraObject.tag = "MainCamera";
         var cam = cameraObject.AddComponent<Camera>();
         cam.farClipPlane = 300f;
+        cam.fieldOfView = 75f;   // wide enough to keep it in view while it flies
         cameraObject.AddComponent<AudioListener>();
         cameraObject.transform.position = new Vector3(0f, 20f, -36f);
         cameraObject.transform.LookAt(Vector3.zero);
