@@ -136,6 +136,15 @@ def main():
     clips = rig_dragon.animate(rig)
     bpy.context.scene.render.fps = rig_dragon.FPS
 
+    # export from the rest pose (wings spread) so Unity's default pose matches the bones;
+    # every animation is still baked from its own action
+    rig.animation_data.action = None
+    for pb in rig.pose.bones:
+        pb.location = (0, 0, 0)
+        pb.rotation_euler = (0, 0, 0)
+        pb.scale = (1, 1, 1)
+    bpy.context.scene.frame_set(0)
+
     bpy.ops.object.select_all(action="DESELECT")
     rig.select_set(True)
     dragon.select_set(True)

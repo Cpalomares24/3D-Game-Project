@@ -4,7 +4,9 @@ using UnityEngine;
 public class BossTestHUD : MonoBehaviour
 {
     [SerializeField] private Health playerHealth;
-    [SerializeField] private BossController boss;
+    [Tooltip("Any boss script (Sentinel or Cinder Wyrm).")]
+    [SerializeField] private MonoBehaviour boss;
+    [SerializeField] private string bossName = "Sentinel";
 
     private GUIStyle style;
 
@@ -17,11 +19,11 @@ public class BossTestHUD : MonoBehaviour
         }
 
         float y = 10f;
-        if (boss != null)
+        if (boss is IBoss b)
         {
-            Health h = boss.Health;
-            string status = boss.IsDead ? "DEFEATED" : $"{h.CurrentHealth:0} / {h.MaxHealth:0}   Phase {boss.Phase}";
-            GUI.Label(new Rect(10, y, 600, 30), $"Sentinel: {status}", style);
+            Health h = b.Health;
+            string status = b.IsDead ? "DEFEATED" : $"{h.CurrentHealth:0} / {h.MaxHealth:0}   Phase {b.Phase}";
+            GUI.Label(new Rect(10, y, 600, 30), $"{bossName}: {status}", style);
             y += 30f;
         }
 

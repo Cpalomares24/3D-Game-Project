@@ -10,7 +10,7 @@ using UnityEngine.AI;
 // OnBossDefeated for the win. Boss HP is on the shared Health script.
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Health))]
-public class BossController : MonoBehaviour
+public class BossController : MonoBehaviour, IBoss
 {
     private enum BossState
     {
@@ -469,7 +469,7 @@ public class BossController : MonoBehaviour
             Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * aim;
 
             BossProjectile.Spawn(origin + direction * 1.2f, direction, projectileSpeed,
-                projectileDamage, damageTag, telegraphColor, this);
+                projectileDamage, damageTag, new Color(1f, 0.35f, 0.08f), this);
         }
     }
 

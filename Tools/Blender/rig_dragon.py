@@ -363,5 +363,9 @@ def animate(rig):
     clips.append(clip(rig, "Death", 72, [(0, rest), (14, stagger, (0, 0, 0.3)), (40, fall, (0, 0, 0.7)),
                                          (48, still, (0, 0, 0.55)), (72, still, (0, 0, 0.55))]))
 
+    # the plain rest pose (wings spread), so Unity can put the model back into it
+    # when it lines up the hit zones with the bones
+    clips.append(clip(rig, "Rest", 1, [(0, {}), (1, {})]))
+
     rig.animation_data.action = bpy.data.actions["Idle"]
     return clips

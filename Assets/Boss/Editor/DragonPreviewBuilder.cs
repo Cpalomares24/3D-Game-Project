@@ -12,11 +12,11 @@ using UnityEngine.Rendering;
 // In Play mode, Space / 1-9 flip through the animations.
 public static class DragonPreviewBuilder
 {
-    private const string ModelPath = "Assets/Boss/Models/CinderWyrm.fbx";
+    internal const string ModelPath = "Assets/Boss/Models/CinderWyrm.fbx";
     private const string TextureFolder = "Assets/Boss/Models/Textures/";
     private const string MaterialPath = "Assets/Boss/Materials/CinderWyrm.mat";
     private const string ScenePath = "Assets/Scenes/DragonPreview.unity";
-    private const string ControllerPath = "Assets/Boss/Animations/CinderWyrmAnimator.controller";
+    private const string ControllerPath = "Assets/Boss/Animation/CinderWyrmAnimator.controller";
     private static readonly string[] LoopingClips = { "Idle", "Walk", "Fly" };
 
     [MenuItem("Tools/Boss/Build Dragon Preview Scene")]
@@ -32,7 +32,7 @@ public static class DragonPreviewBuilder
         BuildScene(controller);
     }
 
-    private static Material SetUpMaterial()
+    internal static Material SetUpMaterial()
     {
         // the normal map has to be flagged as one or the bumps come out wrong
         var normalImporter = (TextureImporter)AssetImporter.GetAtPath(TextureFolder + "CinderWyrm_Normal.png");
@@ -73,7 +73,7 @@ public static class DragonPreviewBuilder
         return AssetDatabase.LoadAssetAtPath<Texture2D>(TextureFolder + name + ".png");
     }
 
-    private static void SetUpModel(Material material)
+    internal static void SetUpModel(Material material)
     {
         var importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
         importer.animationType = ModelImporterAnimationType.Generic;
@@ -92,7 +92,7 @@ public static class DragonPreviewBuilder
         importer.SaveAndReimport();
     }
 
-    private static AnimatorController BuildAnimator()
+    internal static AnimatorController BuildAnimator()
     {
         Directory.CreateDirectory(Path.GetDirectoryName(ControllerPath));
         AssetDatabase.DeleteAsset(ControllerPath);
