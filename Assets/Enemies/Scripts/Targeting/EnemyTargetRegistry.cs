@@ -74,12 +74,16 @@ public class EnemyTargetRegistry : MonoBehaviour
         return closest;
     }
 
-    // Called when the player begins capturing a point.
+    
+    // A capture point cannot override an active boss fight.
     public void SetActiveCapturePoint(Health point)
     {
-        currentPhase = CombatPhase.Capture;
+        if (currentPhase == CombatPhase.Boss)
+            return;
+
         activeCapturePoint = point;
     }
+
 
     // Clears the active capture point when capturing ends or is cancelled.
     public void ClearActiveCapturePoint(Health point)

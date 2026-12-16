@@ -56,6 +56,13 @@ public class CaptureEnemyIntegration : MonoBehaviour
             return;
         }
 
+        // Boss fights take priority over unfinished captures.
+        if (targetRegistry.CurrentPhase ==
+            EnemyTargetRegistry.CombatPhase.Boss)
+        {
+            return;
+        }
+
         targetRegistry.SetActiveCapturePoint(pointHealth);
 
         defenseStarted = true;
@@ -123,11 +130,16 @@ public class CaptureEnemyIntegration : MonoBehaviour
         // Prevent Person 3's capture timer from continuing.
         capturePoint.enabled = false;
 
-        // Stop this point's enemies.
+        
+        // Stop this point's capture defense.
+        // Captured points should not despawn surviving enemies
+        // when they are destroyed during the boss fight.
         if (waveSpawner != null)
         {
             waveSpawner.StopWaves();
-            waveSpawner.ClearRemainingEnemies();
+
+            if (!capturePoint.IsCaptured)
+                waveSpawner.ClearRemainingEnemies();
         }
 
         // Remove the destroyed point from valid enemy targets.
