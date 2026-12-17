@@ -1,6 +1,7 @@
 # READ ME 
 
 ## Name Of Game
+The Last Conquest
 
 ## Name Of Group Members
 Chris Palomares - Enemy AI & Waves
@@ -13,6 +14,7 @@ Brandon Nguyen - Boss AI
 
 Evan Renfro - Capture Points & Upgrades
 
+
 ## Description Of Current Target For The Game
 The current target of our game is to have at least one complete and playable 3D game. It will consist of three capture points, enemy waves, upgrades, and a boss fight where enemies 
 can destroy captured points and remove the obtained upgrades. 
@@ -22,6 +24,7 @@ After all the waves are defeated, then the player will receive an upgrade such a
 
 Eventually the player will have to fight the boss and defeating it will allow for you to go onto a new level. Additional maps, more special attacks, and features will be added later on
 if there is time.
+
 
 ## General Goals For Each Person
 **Chris Palomares - Enemy AI & Waves**
@@ -56,9 +59,11 @@ if there is time.
 * Shooting and weapon mechanics
 * Player damage and death
 
+
 ## Developement Workflow
 Each of the team members will work independently using a separate test scene and GitHub feature branch. Once the individual systems are working, we will combine the branchs
 and tested in a shared development branch before being merged into the main branch.
+
 
 ## Requirements
 
