@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,10 @@ public class BowController : MonoBehaviour
     [SerializeField, Min(0.01f)] private float chargeTime = 1f;
     [SerializeField, Min(0f)] private float cooldown = 0.4f;
     [SerializeField, Range(0f, 30f)] private float zoomDegrees = 15f;
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip drawSound;
+    [SerializeField] private AudioClip[] releaseSounds;
 
     private Camera playerCamera;
     private PlayerLook look;
@@ -29,6 +34,10 @@ public class BowController : MonoBehaviour
         playerCamera = GetComponentInParent<Camera>();
         look = GetComponentInParent<PlayerLook>();
         view = GetComponent<BowView>();
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     }
 
     private void OnEnable()
@@ -61,6 +70,7 @@ public class BowController : MonoBehaviour
         {
             drawStarted = Time.time;
             drawing = true;
+            PlaySound(drawSound);
         }
 
         if (drawing && mouse.leftButton.wasReleasedThisFrame)
@@ -105,6 +115,7 @@ public class BowController : MonoBehaviour
         float damage = Mathf.Lerp(minimumDamage, maximumDamage, charge);
         ArrowProjectile arrow = Instantiate(arrowPrefab, aim.position, aim.rotation);
         arrow.Launch(damage, view, charge);
+        PlayRandomSound(releaseSounds);
 
         // (Evan insert) 
         // Begin with the normal bow cooldown.
@@ -122,6 +133,25 @@ public class BowController : MonoBehaviour
         }
 
         nextShot = Time.time + adjustedCooldown;
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
+    }
+
+    private void PlayRandomSound(AudioClip[] clips)
+    {
+        if (clips == null || clips.Length == 0)
+        {
+            return;
+        }
+
+        int randomIndex = UnityEngine.Random.Range(0, clips.Length);
+        PlaySound(clips[randomIndex]);
     }
 
     private void ResetBow()
