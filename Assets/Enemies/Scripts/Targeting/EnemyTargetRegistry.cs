@@ -35,7 +35,12 @@ public class EnemyTargetRegistry : MonoBehaviour
             return false;
 
         if (currentPhase == CombatPhase.Capture)
-            return point == activeCapturePoint;
+        { // (Evan insertion)
+            if (activeCapturePoint != null)
+            {
+                return point == activeCapturePoint;
+            }
+        }
 
         return capturedPoints.Contains(point);
     }
@@ -46,6 +51,16 @@ public class EnemyTargetRegistry : MonoBehaviour
         Health closest = null;
         float closestDistance = float.MaxValue;
 
+        // (Evan insertion)
+        if (currentPhase == CombatPhase.Capture && activeCapturePoint != null)
+        {
+            if (IsEligiblePoint(activeCapturePoint))
+            {
+                return activeCapturePoint;
+            }
+            return null;
+        }
+        /*
         if (currentPhase == CombatPhase.Capture)
         {
             if (IsEligiblePoint(activeCapturePoint))
@@ -53,6 +68,7 @@ public class EnemyTargetRegistry : MonoBehaviour
 
             return null;
         }
+        */
 
         foreach (Health point in capturedPoints)
         {
@@ -74,12 +90,16 @@ public class EnemyTargetRegistry : MonoBehaviour
         return closest;
     }
 
-    // Called when the player begins capturing a point.
+    
+    // A capture point cannot override an active boss fight.
     public void SetActiveCapturePoint(Health point)
     {
-        currentPhase = CombatPhase.Capture;
+        if (currentPhase == CombatPhase.Boss)
+            return;
+
         activeCapturePoint = point;
     }
+
 
     // Clears the active capture point when capturing ends or is cancelled.
     public void ClearActiveCapturePoint(Health point)
