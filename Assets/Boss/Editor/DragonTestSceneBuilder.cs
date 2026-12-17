@@ -402,7 +402,7 @@ public static class DragonTestSceneBuilder
 
         var hud = new GameObject("BossTestHUD").AddComponent<BossTestHUD>();
         SetObject(hud, "playerHealth", playerHealth);
-        SetObject(hud, "boss", boss.GetComponent<DragonController>());
+        SetObject(hud, "bossObject", boss);
         var hudSettings = new SerializedObject(hud);
         hudSettings.FindProperty("bossName").stringValue = "Cinder Wyrm";
         hudSettings.ApplyModifiedPropertiesWithoutUndo();
