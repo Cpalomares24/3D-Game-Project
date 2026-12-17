@@ -102,6 +102,14 @@ public class DragonController : MonoBehaviour, IBoss
     public event Action OnBossDefeated;
     public event Action<int> OnPhaseChanged;
 
+    // Tells other scripts (like DragonAudio) what it's doing, and where.
+    public enum Moment
+    {
+        Roar, Bite, TailSwipe, FireCharge, FireStart, FireStop,
+        Fireball, FireballHit, Land, Stunned, Death
+    }
+    public event Action<Moment, Vector3> OnMoment;
+
     public Health Health => health;
     public bool IsDead => state == State.Dead;
     public bool FightStarted => state != State.Dormant;
@@ -125,6 +133,7 @@ public class DragonController : MonoBehaviour, IBoss
     private float nextTakeOff;
     private float breathSweep;
     private bool chestOpen;
+    private bool breathingFire;
     private string hint = "";
 
     private Transform head, jaw, chest;
@@ -276,6 +285,7 @@ public class DragonController : MonoBehaviour, IBoss
         stateTime = 0f;
         hint = "";
         Play("Death", 0.2f);
+        Announce(Moment.Death);
         OnBossDefeated?.Invoke();
     }
 
@@ -337,17 +347,20 @@ public class DragonController : MonoBehaviour, IBoss
         if (distance <= biteRange && angle < 45f && Time.time >= nextBite)
         {
             Begin(State.Bite, "Bite");
+            Announce(Moment.Bite);
             nextBite = Time.time + biteCooldown * CooldownScale;
         }
         else if (distance <= tailRange && angle > 100f && Time.time >= nextTail)
         {
             Begin(State.TailSwipe, "TailSwipe");
+            Announce(Moment.TailSwipe);
             nextTail = Time.time + tailCooldown * CooldownScale;
         }
         else if (distance >= fireMinRange && distance <= fireMaxRange && angle < 30f && Time.time >= nextFire)
         {
             // throat lights up first: this is the window to shoot it
             Begin(State.FireCharge, "Idle");
+            Announce(Moment.FireCharge);
             throatDamageTaken = 0f;
             hint = "Its throat is glowing! Shoot the throat!";
         }
@@ -450,6 +463,12 @@ public class DragonController : MonoBehaviour, IBoss
 
         if (breathing)
         {
+            if (!breathingFire)
+            {
+                breathingFire = true;
+                Announce(Moment.FireStart);
+            }
+
             if (fireEffect != null && !fireEffect.isPlaying)
                 fireEffect.Play();
 
@@ -531,6 +550,7 @@ public class DragonController : MonoBehaviour, IBoss
         Color fire = new Color(1f, 0.4f, 0.08f);
         BossProjectile.Spawn(mouth, aim - mouth, fireballSpeed, fireballDamage, damageTag, fire, this,
             hit => LeaveBurningGround(hit));
+        Announce(Moment.Fireball);
     }
 
     private void LeaveBurningGround(RaycastHit hit)
@@ -540,6 +560,7 @@ public class DragonController : MonoBehaviour, IBoss
         // always on the floor, even if the fireball hit the player in the chest
         spot.y = arenaCenter.y;
         AcidPool.Spawn(spot, 2.6f, 6f, 0.5f, 4f, damageTag, new Color(1f, 0.35f, 0.05f, 0.75f));
+        OnMoment?.Invoke(Moment.FireballHit, spot);
     }
 
     // the real player moves with a Rigidbody, the test player with a CharacterController
@@ -573,6 +594,7 @@ public class DragonController : MonoBehaviour, IBoss
         hint = "";
         transform.position = KeepInArena(transform.position);
         BackToIdle();
+        Announce(Moment.Land);
         nextThink = Time.time + 1.2f;
         nextTakeOff = Time.time + groundTimeBetweenFlights;
     }
@@ -582,6 +604,7 @@ public class DragonController : MonoBehaviour, IBoss
     private void Roar()
     {
         Begin(State.Roaring, "Roar");
+        Announce(Moment.Roar);
         hint = "Its chest is open! Shoot the glowing heart!";
     }
 
@@ -609,6 +632,7 @@ public class DragonController : MonoBehaviour, IBoss
         StopFire();
         // slumps down using the start of the death clip, UpdateStun holds it there
         Begin(State.Stunned, "Death");
+        Announce(Moment.Stunned);
         hint = message;
     }
 
@@ -645,6 +669,8 @@ public class DragonController : MonoBehaviour, IBoss
         hitLanded = false;
         Play(clip, 0.25f);
     }
+
+    private void Announce(Moment moment) => OnMoment?.Invoke(moment, transform.position);
 
     private void BackToIdle()
     {
@@ -744,6 +770,11 @@ public class DragonController : MonoBehaviour, IBoss
 
     private void StopFire()
     {
+        if (breathingFire)
+        {
+            breathingFire = false;
+            Announce(Moment.FireStop);
+        }
         if (fireEffect != null && fireEffect.isPlaying)
             fireEffect.Stop(true, ParticleSystemStopBehavior.StopEmitting);
     }

@@ -232,6 +232,7 @@ GameObject:
   - component: {fileID: 398650913205398307}
   - component: {fileID: 5531822924328530619}
   - component: {fileID: 3890387288565755340}
+  - component: {fileID: 7970577610625244849}
   m_Layer: 0
   m_Name: FirstPersonPlayer
   m_TagString: Player
@@ -403,7 +404,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f2c0a514eda2cf0409d39d9301cd6829, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageFeedback
   damageFlash: {fileID: 4435996210413295524}
   flashDuration: 0.35
@@ -417,12 +418,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 891c7c95747c0ed4dba59c489ae0ed31, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   playerLook: {fileID: 1458464318996342046}
   equipment: {fileID: 138173854935247326}
   deathFade: {fileID: 3669591684699494930}
   fadeDuration: 0.8
+--- !u!114 &7970577610625244849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6081241986197655903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c175b99e95e046d0b5b18bc73c30fed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHurtSound
+  hurt:
+    clips:
+    - {fileID: 8300000, guid: 41a35bcb3e4244edc96d32960e3303d3, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0
+  minimumGap: 0.4
 --- !u!1 &7566602158496874225
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,7 +499,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.01, g: 0.015, b: 0.025, a: 0.76}
@@ -553,7 +574,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.85, g: 0.035, b: 0.055, a: 0.75}

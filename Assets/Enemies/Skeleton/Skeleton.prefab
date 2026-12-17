@@ -220,6 +220,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5137461773302621569, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1184894504853350551}
+    - targetCorrespondingSourceObject: {fileID: 5137461773302621569, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3981471415517968155}
   m_SourcePrefab: {fileID: 100100000, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}
 --- !u!1 &2923651951671478322 stripped
 GameObject:
@@ -244,6 +247,61 @@ MonoBehaviour:
   runAnimationSpeed: 2.6
   turnSpeed: 540
   corpseTime: 1.6
+--- !u!114 &3981471415517968155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2923651951671478322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a16fef76a2d03419a8ebba11916fcbac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  fullVolumeRange: 4
+  spawn:
+    clips:
+    - {fileID: 8300000, guid: 542adc99689d24cf6bc1c0a3ece08839, type: 3}
+    - {fileID: 8300000, guid: f02236de112174c8eae6bfd423f2e442, type: 3}
+    - {fileID: 8300000, guid: f7f683aefe4994535a0bc0706a4b9216, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchVariation: 0.1
+    delay: 0
+  attack:
+    clips:
+    - {fileID: 8300000, guid: 77442083dc0f74876b0ea6033071e0b8, type: 3}
+    - {fileID: 8300000, guid: b124d0ccdce994d44a262d78176da75d, type: 3}
+    - {fileID: 8300000, guid: 0bd6559f668d945439a5710339af121f, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0
+  attackHit:
+    clips:
+    - {fileID: 8300000, guid: 1f12be7cd566e4c15978266b76c87577, type: 3}
+    - {fileID: 8300000, guid: 029a3619773b94878a0ff4328e890f38, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0.15
+  hurt:
+    clips:
+    - {fileID: 8300000, guid: 542adc99689d24cf6bc1c0a3ece08839, type: 3}
+    - {fileID: 8300000, guid: f02236de112174c8eae6bfd423f2e442, type: 3}
+    - {fileID: 8300000, guid: f7f683aefe4994535a0bc0706a4b9216, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0.1
+    delay: 0
+  death:
+    clips:
+    - {fileID: 8300000, guid: de60e6133d12d479f8c3ebad616d34e0, type: 3}
+    volume: 0.9
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0
 --- !u!4 &2966086060047628848 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5111774936418490243, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}

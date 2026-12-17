@@ -166,6 +166,7 @@ public static class BossTestSceneBuilder
         SetFloat(boss, "arenaRadius", ArenaRadius);
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+        AudioSetup.Run();   // the new prefab needs its sounds back
         Object.DestroyImmediate(root);
         return prefab;
     }

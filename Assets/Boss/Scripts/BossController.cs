@@ -93,6 +93,10 @@ public class BossController : MonoBehaviour, IBoss
     // Fires when the boss hits phase 2 or 3
     public event Action<int> OnPhaseChanged;
 
+    // Tells other scripts (like SentinelAudio) what it's doing
+    public enum Moment { Awaken, SlamHit, ChargeWindup, Charge, Shoot }
+    public event Action<Moment> OnMoment;
+
     public bool IsDead => state == BossState.Dead;
     public bool FightStarted => state != BossState.Dormant;
     public int Phase => phase;
@@ -197,6 +201,7 @@ public class BossController : MonoBehaviour, IBoss
             animator.speed = 1f;
         PlayAnim(AnimAwaken, 0f);
         SetState(BossState.Awakening);
+        OnMoment?.Invoke(Moment.Awaken);
     }
 
     public void SetTarget(Transform newTarget)
@@ -353,6 +358,7 @@ public class BossController : MonoBehaviour, IBoss
             nextSlamTime = Time.time + Cooldown(slamCooldown);
             nextAttackTime = Time.time + attackGap;
             SetState(BossState.SlamRecover);
+            OnMoment?.Invoke(Moment.SlamHit);
         }
     }
 
@@ -368,6 +374,7 @@ public class BossController : MonoBehaviour, IBoss
         StopMoving();
         PlayAnim(AnimChargeWindup, 0.1f);
         SetState(BossState.ChargeWindup);
+        OnMoment?.Invoke(Moment.ChargeWindup);
         chargeTelegraph.gameObject.SetActive(true);
     }
 
@@ -387,6 +394,7 @@ public class BossController : MonoBehaviour, IBoss
             chargeTelegraph.gameObject.SetActive(false);
             PlayAnim(AnimCharge, 0.05f);
             SetState(BossState.Charging);
+            OnMoment?.Invoke(Moment.Charge);
         }
     }
 
@@ -440,6 +448,7 @@ public class BossController : MonoBehaviour, IBoss
         {
             attackLanded = true;
             FireProjectiles();
+            OnMoment?.Invoke(Moment.Shoot);
         }
 
         if (stateTimer >= shootDuration)

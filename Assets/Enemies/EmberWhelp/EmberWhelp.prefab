@@ -216,6 +216,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5137461773302621569, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6259250676615825210}
+    - targetCorrespondingSourceObject: {fileID: 5137461773302621569, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2402505356861746762}
   m_SourcePrefab: {fileID: 100100000, guid: c2377a8c1c7f54d1898043f9512de460, type: 3}
 --- !u!4 &2206064489153611427 stripped
 Transform:
@@ -245,3 +248,52 @@ MonoBehaviour:
   runAnimationSpeed: 4.5
   turnSpeed: 540
   corpseTime: 1.6
+--- !u!114 &2402505356861746762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2244694276560336033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a16fef76a2d03419a8ebba11916fcbac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  fullVolumeRange: 4
+  spawn:
+    clips:
+    - {fileID: 8300000, guid: 62c263610fc6f4aa48f20e9458b62ce6, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchVariation: 0.1
+    delay: 0
+  attack:
+    clips:
+    - {fileID: 8300000, guid: 52e4841a9127546ff83349fef0bb69cc, type: 3}
+    - {fileID: 8300000, guid: fc41399b2af454e2b8f19a47d26f5239, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0
+  attackHit:
+    clips: []
+    volume: 0
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  hurt:
+    clips:
+    - {fileID: 8300000, guid: 7a413d7662dea474ea4822cfee8e5100, type: 3}
+    - {fileID: 8300000, guid: 5d2bcb87931a54b0bb1c9f761420fc06, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchVariation: 0.1
+    delay: 0
+  death:
+    clips:
+    - {fileID: 8300000, guid: 62c263610fc6f4aa48f20e9458b62ce6, type: 3}
+    volume: 0.7
+    pitch: 1.25
+    pitchVariation: 0.08
+    delay: 0

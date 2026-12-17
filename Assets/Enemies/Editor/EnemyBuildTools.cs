@@ -105,6 +105,7 @@ public static class EnemyBuildTools
     internal static GameObject SavePrefab(GameObject root, string path)
     {
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+        AudioSetup.Run();   // the new prefab needs its sounds back
         Object.DestroyImmediate(root);
         return prefab;
     }

@@ -3843,6 +3843,8 @@ GameObject:
   - component: {fileID: 2615608408746350010}
   - component: {fileID: 5986173447069595907}
   - component: {fileID: 8391970930948450856}
+  - component: {fileID: 3336521682371749851}
+  - component: {fileID: 2806383397066048046}
   m_Layer: 0
   m_Name: CinderWyrmBoss
   m_TagString: Untagged
@@ -3976,6 +3978,128 @@ MonoBehaviour:
   phase3At: 0.33
   phase3SpeedBoost: 1.35
   phase3CooldownScale: 0.7
+--- !u!114 &3336521682371749851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613977125755556725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57fbf4a68225c4487aa8c2f087c4d8c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DragonAudio
+  fullVolumeRange: 14
+  firstRoar:
+    clips:
+    - {fileID: 8300000, guid: 78034a0912b9145b58ccb950bfdc123d, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  roar:
+    clips:
+    - {fileID: 8300000, guid: 0ac8982411bc6406b89cde0d10260add, type: 3}
+    volume: 0.95
+    pitch: 1
+    pitchVariation: 0.06
+    delay: 0
+  death:
+    clips:
+    - {fileID: 8300000, guid: 78034a0912b9145b58ccb950bfdc123d, type: 3}
+    volume: 1
+    pitch: 0.8
+    pitchVariation: 0
+    delay: 0
+  bite:
+    clips:
+    - {fileID: 8300000, guid: 4ccbb85435f114bef8dc0c354ae77d47, type: 3}
+    volume: 0.9
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0.24
+  tailSwipe:
+    clips:
+    - {fileID: 8300000, guid: faa661b09493e439bbf873dd52882abf, type: 3}
+    volume: 0.9
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0.25
+  fireCharge:
+    clips:
+    - {fileID: 8300000, guid: 7d12ee0dcf0784d98ab628bca63c5491, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  fireBreath:
+    clips:
+    - {fileID: 8300000, guid: 11b9967d15dca4b3cacbf765a475c18c, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  fireball:
+    clips:
+    - {fileID: 8300000, guid: 1424f87689c734b0f8629cf386a2f470, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0
+  fireballHit:
+    clips:
+    - {fileID: 8300000, guid: e70e8305cbd4a46b5b5203dd0dd68087, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0
+  burningGround:
+    clips:
+    - {fileID: 8300000, guid: e5e634cafd6fd47488473ca54e2b7999, type: 3}
+    volume: 0.5
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  burningGroundTime: 4
+  wingFlap:
+    clips:
+    - {fileID: 8300000, guid: 9f91eee349b634b3c9950fec4184446e, type: 3}
+    - {fileID: 8300000, guid: 60de713a8f816436e9ea50e192dc7da4, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchVariation: 0.08
+    delay: 0
+  land:
+    clips:
+    - {fileID: 8300000, guid: 0e94524c6eba2436192523342e7ebf91, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0
+  slump:
+    clips:
+    - {fileID: 8300000, guid: 0e94524c6eba2436192523342e7ebf91, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0.9
+--- !u!114 &2806383397066048046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4613977125755556725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5ed39402536459ea1f9daff36ec676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossMusic
+  intro: {fileID: 8300000, guid: aec6032f1918a4a18957b5ffaafb9b83, type: 3}
+  loop: {fileID: 8300000, guid: 829d8fa130dae44c281dc25176734d15, type: 3}
+  volume: 0.35
+  fadeOutTime: 3
 --- !u!1 &5608828304894671454
 GameObject:
   m_ObjectHideFlags: 0
