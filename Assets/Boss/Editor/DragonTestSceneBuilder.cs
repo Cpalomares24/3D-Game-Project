@@ -125,6 +125,7 @@ public static class DragonTestSceneBuilder
         SetObject(dragon, "fireEffect", CreateFireEffect(root.transform));
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+        AudioSetup.Run();   // the new prefab needs its sounds back
         Object.DestroyImmediate(root);
         return prefab;
     }

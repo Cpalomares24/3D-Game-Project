@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 4100618465192058907}
   - component: {fileID: 8305877912609236521}
   - component: {fileID: 8850200561349096252}
+  - component: {fileID: 5800565531493426626}
+  - component: {fileID: 8899700960206323874}
   m_Layer: 0
   m_Name: SentinelBoss
   m_TagString: Untagged
@@ -107,12 +109,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   target: {fileID: 0}
+  damageTag: Player
   startOnPlay: 1
   awakenDuration: 2
   arenaCenter: {fileID: 0}
   arenaRadius: 15
   moveSpeed: 3
   turnSpeed: 180
+  attackGap: 0.6
   slamTriggerRange: 4.5
   slamRadius: 4.5
   slamForwardOffset: 1
@@ -120,8 +124,109 @@ MonoBehaviour:
   slamCooldown: 2.5
   slamImpactTime: 0.875
   slamDuration: 1.667
+  chargeMinRange: 8
+  chargeWindupTime: 0.9
+  chargeSpeed: 18
+  chargeDistance: 16
+  chargeHitRadius: 2.2
+  chargeDamage: 30
+  chargeRecoverTime: 1.2
+  chargeCooldown: 6
+  shootMinRange: 6
+  shootMaxRange: 22
+  shootFireTime: 0.5
+  shootDuration: 1
+  shootCooldown: 4
+  projectilesPhase2: 3
+  projectilesPhase3: 5
+  projectileSpread: 40
+  projectileSpeed: 12
+  projectileDamage: 10
+  phase2Threshold: 0.66
+  phase3Threshold: 0.33
+  phase3SpeedMultiplier: 1.35
+  phase3CooldownMultiplier: 0.7
   telegraphColor: {r: 1, g: 0.15, b: 0.05, a: 0.45}
   hitReactionCooldown: 1
+--- !u!114 &5800565531493426626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6578523981159748597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7edc3ba7d1ac1413da64cfc502930855, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SentinelAudio
+  fullVolumeRange: 9
+  awaken:
+    clips:
+    - {fileID: 8300000, guid: 743f767fbb6e1457b88c6335814cebc4, type: 3}
+    volume: 0.9
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  slam:
+    clips:
+    - {fileID: 8300000, guid: bc7e34578e4f6455ba1f6a301488ee09, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0
+  chargeWindup:
+    clips:
+    - {fileID: 8300000, guid: 5b2a42d78f8344dfb940d54d7feb2de5, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  charge:
+    clips:
+    - {fileID: 8300000, guid: d3e3340cfcee7420aa1b3f33cff2e398, type: 3}
+    volume: 0.9
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0
+  shoot:
+    clips:
+    - {fileID: 8300000, guid: 2cded522a21524e86928103843c8350e, type: 3}
+    - {fileID: 8300000, guid: 7c4c0514abac94b8c95ecb756319c4a4, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0.05
+    delay: 0
+  phaseChange:
+    clips:
+    - {fileID: 8300000, guid: f4fc651ccfa56485599f92bb6cec5fc2, type: 3}
+    volume: 0.8
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+  destroyed:
+    clips:
+    - {fileID: 8300000, guid: 5e765aee48a6b4452bcf075505ef7c8b, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariation: 0
+    delay: 0
+--- !u!114 &8899700960206323874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6578523981159748597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5ed39402536459ea1f9daff36ec676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossMusic
+  intro: {fileID: 8300000, guid: aec6032f1918a4a18957b5ffaafb9b83, type: 3}
+  loop: {fileID: 8300000, guid: 829d8fa130dae44c281dc25176734d15, type: 3}
+  volume: 0.35
+  fadeOutTime: 3
 --- !u!1 &7409672474602825034
 GameObject:
   m_ObjectHideFlags: 0
