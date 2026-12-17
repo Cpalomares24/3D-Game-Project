@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 
 // Connects either boss to enemy targeting and reinforcements.
@@ -59,13 +59,28 @@ public class BossFightIntegration : MonoBehaviour
             }
         }
 
+        StartCoroutine(SpawnDragonAndStartFight());
+    }
+    private IEnumerator SpawnDragonAndStartFight()
+    {
+        // Reveal the Dragon when the encounter starts.
+        boss.gameObject.SetActive(true);
+
+        // Allow the Dragon's Health component to initialize.
+        yield return null;
+
+        // Start the boss fight and reinforcements.
         ActiveBoss.StartFight();
         bossSpawner.StartWaves();
 
-        Debug.Log("Boss fight and reinforcements started.");
-
+        // Initialize the health bar before showing it.
         if (encounterUI != null)
+        {
+            encounterUI.RefreshBossHealth();
             encounterUI.SetBossHUDVisible(true);
+        }
+
+        Debug.Log("Dragon spawned and boss fight started.");
     }
 
     private void HandleBossDefeated()
