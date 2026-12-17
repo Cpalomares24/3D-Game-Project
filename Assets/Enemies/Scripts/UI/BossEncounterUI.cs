@@ -30,6 +30,19 @@ public class BossEncounterUI : MonoBehaviour
 
     private bool gameEnded;
 
+
+    // Refresh boss health after the Dragon spawns.
+    public void RefreshBossHealth()
+    {
+        if (bossHealth == null)
+            return;
+
+        UpdateBossHealth(
+            bossHealth.CurrentHealth,
+            bossHealth.MaxHealth
+        );
+    }
+
     private void OnEnable()
     {
         if (playerHealth != null)
