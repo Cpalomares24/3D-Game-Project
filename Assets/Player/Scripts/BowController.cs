@@ -26,8 +26,25 @@ public class BowController : MonoBehaviour
     private float nextShot;
     private bool drawing;
     private float? bufferedCharge;
+    private float AdjustedChargeTime
+    {
+        get
+        {
+            PlayerUpgradeReceiver upgrades = GetUpgradeReceiver();
 
-    public float Charge => drawing ? Mathf.Clamp01((Time.time - drawStarted) / chargeTime) : 0f;
+            float multiplier = upgrades != null
+                ? upgrades.FireRateMultiplier
+                : 1f;
+
+            return chargeTime / Mathf.Max(1f, multiplier);
+        }
+    }
+
+    // Faster fire-rate upgrades also make the bow draw faster.
+    public float Charge => drawing
+        ? Mathf.Clamp01((Time.time - drawStarted) / AdjustedChargeTime)
+        : 0f;
+
 
     private void Awake()
     {

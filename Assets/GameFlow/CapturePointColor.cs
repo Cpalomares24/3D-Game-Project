@@ -1,33 +1,49 @@
 using UnityEngine;
 using TMPro;
 
+// Updates capture point visuals based on gameplay state.
 public class CapturePointColor : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private CapturePoint capturePoint;
     [SerializeField] private TMP_Text pointLabel;
+    [SerializeField] private GameObject visualRoot;
 
+    [Header("Colors")]
     [SerializeField] private Color notCapturedColor = Color.red;
     [SerializeField] private Color capturedColor = Color.green;
-
-    [SerializeField] private bool isCaptured = false;
 
     private bool previousCapturedState;
 
     private void Start()
     {
         if (pointLabel == null)
-        {
             pointLabel = GetComponent<TMP_Text>();
-        }
 
-        previousCapturedState = isCaptured;
+        if (capturePoint != null)
+            previousCapturedState = capturePoint.IsCaptured;
+
         UpdateLabelColor();
     }
 
     private void Update()
     {
-        if (isCaptured != previousCapturedState)
+        if (capturePoint == null)
+            return;
+
+        // Hide the decorative point after destruction.
+        if (capturePoint.IsDestroyed)
         {
-            previousCapturedState = isCaptured;
+            if (visualRoot != null && visualRoot.activeSelf)
+                visualRoot.SetActive(false);
+
+            return;
+        }
+
+        // Change the label when the point is captured.
+        if (capturePoint.IsCaptured != previousCapturedState)
+        {
+            previousCapturedState = capturePoint.IsCaptured;
             UpdateLabelColor();
         }
     }
@@ -35,23 +51,17 @@ public class CapturePointColor : MonoBehaviour
     private void UpdateLabelColor()
     {
         if (pointLabel == null)
-        {
             return;
-        }
 
-        if (isCaptured)
-        {
-            pointLabel.color = capturedColor;
-        }
-        else
-        {
-            pointLabel.color = notCapturedColor;
-        }
+        pointLabel.color = previousCapturedState
+            ? capturedColor
+            : notCapturedColor;
     }
 
+    // Preserves compatibility with existing calls.
     public void SetCaptured(bool captured)
     {
-        isCaptured = captured;
+        previousCapturedState = captured;
         UpdateLabelColor();
     }
 }
