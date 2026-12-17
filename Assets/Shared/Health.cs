@@ -20,6 +20,35 @@ public class Health : MonoBehaviour
     public event Action<float, float> OnHealthChanged;
     public event Action OnDeath;
 
+    // (Evan's insertion) Adds maximum health and immediately grants the added health.
+    public void IncreaseMaxHealth(
+        float amount,
+        bool healByIncrease = true)
+    {
+        if (amount <= 0f)
+            return;
+
+        maxHealth += amount;
+
+        if (healByIncrease && !IsDead)
+            CurrentHealth += amount;
+
+        CurrentHealth = Mathf.Min(CurrentHealth, maxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    // Removes maximum health from health upgrade.
+    public void DecreaseMaxHealth(float amount)
+    {
+        if (amount <= 0f)
+            return;
+
+        maxHealth = Mathf.Max(1f, maxHealth - amount);
+        CurrentHealth = Mathf.Min(CurrentHealth, maxHealth);
+
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
     private void Awake()
     {
         CurrentHealth = maxHealth;

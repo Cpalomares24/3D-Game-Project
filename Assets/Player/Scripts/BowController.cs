@@ -15,6 +15,7 @@ public class BowController : MonoBehaviour
     private Camera playerCamera;
     private PlayerLook look;
     private BowView view;
+    private PlayerUpgradeReceiver upgradeReceiver; // (Evan insert)
     private float normalFov;
     private float drawStarted;
     private float nextShot;
@@ -85,6 +86,19 @@ public class BowController : MonoBehaviour
         view.ShowDraw(drawing, Charge, drawing || Time.time >= nextShot);
     }
 
+    // (Evan insert) Finds the upgrade receiver on player object.
+    // The receiver may not exist when the bow first starts,
+    // so it is searched for when the bow fires. (shouldn't affect gameplay in real time_
+    private PlayerUpgradeReceiver GetUpgradeReceiver()
+    {
+        if (upgradeReceiver == null)
+        {
+            upgradeReceiver =
+                GetComponentInParent<PlayerUpgradeReceiver>();
+        }
+
+        return upgradeReceiver;
+    }
     private void Shoot(float charge)
     {
         Transform aim = playerCamera.transform;
@@ -92,7 +106,22 @@ public class BowController : MonoBehaviour
         ArrowProjectile arrow = Instantiate(arrowPrefab, aim.position, aim.rotation);
         arrow.Launch(damage, view, charge);
 
-        nextShot = Time.time + cooldown;
+        // (Evan insert) 
+        // Begin with the normal bow cooldown.
+        float adjustedCooldown = cooldown;
+
+        // Check whether the player has earned a fire-rate upgrade.
+        PlayerUpgradeReceiver upgrades =
+            GetUpgradeReceiver();
+
+        if (upgrades != null)
+        {
+            // Fire-rate upgrade with lower cooldown.
+            adjustedCooldown =
+                upgrades.GetAdjustedFireCooldown(cooldown);
+        }
+
+        nextShot = Time.time + adjustedCooldown;
     }
 
     private void ResetBow()
