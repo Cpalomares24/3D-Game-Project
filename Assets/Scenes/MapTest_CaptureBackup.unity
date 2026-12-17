@@ -271,7 +271,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: bc48c515299fbe44bb512a27154e7b6c, type: 2}
+  m_NavMeshData: {fileID: 0}
   m_BuildHeightMesh: 0
 --- !u!1 &36727190
 GameObject:
@@ -6507,12 +6507,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1301302348}
   - {fileID: 789951296}
   - {fileID: 539858513}
   - {fileID: 542796465}
   - {fileID: 474989836}
   - {fileID: 679802493}
+  - {fileID: 1301302348}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1349086988

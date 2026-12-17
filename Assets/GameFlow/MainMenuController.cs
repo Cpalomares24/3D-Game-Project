@@ -20,6 +20,6 @@ public class MainMenuController : MonoBehaviour
     //Start the game and load the map
     public void StartGame()
     {
-        SceneManager.LoadScene("MapTest");
+        SceneManager.LoadScene("FinalGameplay");
     }
 }
