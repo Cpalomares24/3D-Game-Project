@@ -6,6 +6,8 @@ public class PauseMenuController : MonoBehaviour
 {
     //Pause menu panel assigned for the Inspector
     [SerializeField] private GameObject pauseMenu;
+    //Script for controlling the camera movement while paused
+    [SerializeField] private MonoBehaviour cameraMovement;
 
     //Check if the game is paused or not
     private bool isPaused = false;
@@ -40,6 +42,11 @@ public class PauseMenuController : MonoBehaviour
     //Resumes the game if the player isnt on the paused menu
     public void ResumeGame()
     {
+        if(cameraMovement != null)
+        {
+            cameraMovement.enabled = true;
+        }
+        
         isPaused = false;
 
         if(pauseMenu != null)
@@ -53,6 +60,11 @@ public class PauseMenuController : MonoBehaviour
     //Method to pause the game
     public void PauseGame()
     {
+        if(cameraMovement != null)
+        {
+            cameraMovement.enabled = false;
+        }
+
         isPaused = true;
 
         if(pauseMenu != null)

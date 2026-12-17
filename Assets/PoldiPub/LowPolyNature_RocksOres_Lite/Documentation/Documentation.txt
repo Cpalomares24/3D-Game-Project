@@ -1,0 +1,24 @@
+DOCUMENTATION - LOW POLY NATURE - ROCKS & ORES LITE
+by Poldi Pub
+================================================================================
+
+Thank you for downloading the free LITE version!
+
+1. QUICK START
+   Open Demo/Demo_RocksOres_Lite.unity. Drag any prefab from the Prefabs folder
+   into your own scene.
+
+2. CONTENTS
+   8 low poly models: 2 large rocks, 2 small rocks, 1 cliff, iron, gold and
+   crystal ore. Real-world scale (1 unit = 1 m), pivot at the base, mesh colliders.
+
+3. RENDER PIPELINES
+   Built-in and URP with the same materials (shader "LowPolyNature/Lit Rocks Lite").
+   HDRP is not supported.
+
+4. UPGRADE TO THE FULL VERSION
+   Low Poly Nature - Rocks & Ores (Breakable): https://poldipub.itch.io/low-poly-rocks-ores
+   - 40 rocks, cliffs and ore veins instead of 8, plus nuggets, shards and chunks
+   - Mining: hit reactions, rocks break into chunks with a dust cloud
+   - Ore drops (iron, gold, crystal) and respawn, C# events for inventory / crafting
+   - Works together with the Tools & Weapons pack (tool tiers)
