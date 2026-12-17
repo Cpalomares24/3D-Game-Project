@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using UnityEngine;
 
 // Connects the capture-point timer to enemy targeting and waves.
@@ -50,7 +51,7 @@ public class CaptureEnemyIntegration : MonoBehaviour
 
         if (targetRegistry == null || waveSpawner == null)
         {
-            Debug.LogError(
+            UnityEngine.Debug.LogError(
                 $"{name}: Missing enemy integration references."
             );
             return;
@@ -68,7 +69,7 @@ public class CaptureEnemyIntegration : MonoBehaviour
         defenseStarted = true;
         waveSpawner.StartWaves();
 
-        Debug.Log($"{name}: Capture defense started.");
+        UnityEngine.Debug.Log($"{name}: Capture defense started.");
     }
 
     // Cancel spawning when the player leaves before capturing.
@@ -82,15 +83,30 @@ public class CaptureEnemyIntegration : MonoBehaviour
 
         defenseStarted = false;
 
+        if (waveSpawner != null)
+        {
+            waveSpawner.StopWaves();
+            waveSpawner.ClearRemainingEnemies();
+        }
+
+        if (targetRegistry != null)
+        {
+            targetRegistry.ClearActiveCapturePoint(pointHealth);
+        }
+
+        UnityEngine.Debug.Log($"{name}: Capture defense cancelled.");
+    }
+        /*
         waveSpawner.StopWaves();
         waveSpawner.ClearRemainingEnemies();
-
+        
         targetRegistry.ClearActiveCapturePoint(pointHealth);
 
         Debug.Log($"{name}: Capture defense cancelled.");
     }
+        */
 
-    // Detect capture completion from Person 3's existing script.
+        // Detect capture completion from Person 3's existing script.
     private void Update()
     {
         if (captureRegistered || pointDestroyed)
@@ -115,7 +131,7 @@ public class CaptureEnemyIntegration : MonoBehaviour
             targetRegistry.ClearActiveCapturePoint(pointHealth);
         }
 
-        Debug.Log($"{name}: Registered as captured.");
+        UnityEngine.Debug.Log($"{name}: Registered as captured.");
     }
 
     // Remove destroyed points from enemy targeting.
@@ -126,6 +142,8 @@ public class CaptureEnemyIntegration : MonoBehaviour
 
         pointDestroyed = true;
         defenseStarted = false;
+
+        capturePoint.DestroyPoint();
 
         // Prevent Person 3's capture timer from continuing.
         capturePoint.enabled = false;
@@ -155,6 +173,17 @@ public class CaptureEnemyIntegration : MonoBehaviour
         if (upgrade != null)
             upgrade.RemoveUpgrade();
 
-        Debug.Log($"{name}: Capture point destroyed.");
+        // (Evan Insert) Added these foreach loops so that when a point is destroyed it will disappear (might change later)
+        foreach (Collider pointCollider in GetComponentsInChildren<Collider>())
+        {
+            pointCollider.enabled = false;
+        }
+
+        foreach (Renderer pointRender in GetComponentsInChildren<Renderer>())
+        {
+            pointRender.enabled = false;
+        }
+
+        UnityEngine.Debug.Log($"{name}: Capture point destroyed.");
     }
 }
