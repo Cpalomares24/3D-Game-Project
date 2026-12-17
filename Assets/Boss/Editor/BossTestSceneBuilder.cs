@@ -229,7 +229,7 @@ public static class BossTestSceneBuilder
         // Debug readout
         var hud = new GameObject("BossTestHUD").AddComponent<BossTestHUD>();
         SetObject(hud, "playerHealth", playerHealth);
-        SetObject(hud, "boss", boss.GetComponent<BossController>());
+        SetObject(hud, "bossObject", boss);
 
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
