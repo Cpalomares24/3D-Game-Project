@@ -1,14 +1,18 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-// Plays the Ember Whelp's animations. Movement, targeting, damage and health all come
-// from the shared enemy scripts, this only reacts to what they do.
+// Plays an enemy's animations. Movement, targeting, damage and health all come from the
+// other enemy scripts, this only reacts to what they do.
+// The Animator needs states called Idle, Run, Hit and Death, plus the attack state below.
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(EnemyAttack))]
 [RequireComponent(typeof(Health))]
-public class EmberWhelpVisuals : MonoBehaviour
+public class EnemyVisuals : MonoBehaviour
 {
     [SerializeField] private Animator animator;
+    [SerializeField] private string attackState = "Attack";
+    [Tooltip("How long an attack plays before Run or Idle can take over.")]
+    [SerializeField] private float attackTime = 0.6f;
 
     [Tooltip("Movement speed at which the Run animation looks right at normal speed.")]
     [SerializeField] private float runAnimationSpeed = 4.5f;
@@ -22,7 +26,7 @@ public class EmberWhelpVisuals : MonoBehaviour
     private Health health;
     private string currentState;
     private float lastHealth;
-    private float busyUntil;   // a bite or flinch is playing, don't interrupt it with Run/Idle
+    private float busyUntil;   // an attack or flinch is playing, don't interrupt it with Run/Idle
 
     private void Awake()
     {
@@ -33,14 +37,14 @@ public class EmberWhelpVisuals : MonoBehaviour
 
     private void OnEnable()
     {
-        attack.OnAttack += Bite;
+        attack.OnAttack += PlayAttack;
         health.OnHealthChanged += HealthChanged;
         health.OnDeath += Die;
     }
 
     private void OnDisable()
     {
-        attack.OnAttack -= Bite;
+        attack.OnAttack -= PlayAttack;
         health.OnHealthChanged -= HealthChanged;
         health.OnDeath -= Die;
     }
@@ -72,7 +76,7 @@ public class EmberWhelpVisuals : MonoBehaviour
     }
 
     // The NavMeshAgent only turns while it moves, so without this
-    // a whelp that has reached its target could bite facing away from it.
+    // an enemy that has reached its target could attack facing away from it.
     private void FaceTarget()
     {
         if (!agent.isOnNavMesh || !agent.hasPath)
@@ -87,9 +91,9 @@ public class EmberWhelpVisuals : MonoBehaviour
             transform.rotation, Quaternion.LookRotation(direction), turnSpeed * Time.deltaTime);
     }
 
-    private void Bite()
+    private void PlayAttack()
     {
-        PlayOnce("Bite", 0.6f);
+        PlayOnce(attackState, attackTime);
     }
 
     private void HealthChanged(float current, float max)

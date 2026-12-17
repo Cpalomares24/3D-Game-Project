@@ -238,8 +238,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e4e85303d019c403b809113e66c23d83, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EmberWhelpVisuals
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisuals
   animator: {fileID: 1653292625659266208}
+  attackState: Bite
+  attackTime: 0.6
   runAnimationSpeed: 4.5
   turnSpeed: 540
   corpseTime: 1.6

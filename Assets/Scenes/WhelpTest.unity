@@ -677,7 +677,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 884e4c75cc08d4a40bdd8234ce834980, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WhelpTestStarter
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTestStarter
 --- !u!4 &1409089836
 Transform:
   m_ObjectHideFlags: 0
