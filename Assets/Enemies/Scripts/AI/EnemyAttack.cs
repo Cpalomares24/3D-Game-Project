@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Handles basic enemy attacks against an assigned target.
@@ -15,6 +16,9 @@ public class EnemyAttack : MonoBehaviour
 
     // Stores when the enemy is allowed to attack again.
     private float nextAttackTime;
+
+    // Lets other scripts react to each attack, such as playing an animation.
+    public event Action OnAttack;
 
     private void Update()
     {
@@ -42,6 +46,7 @@ public class EnemyAttack : MonoBehaviour
         targetHealth.TakeDamage(attackDamage);
 
         nextAttackTime = Time.time + attackCooldown;
+        OnAttack?.Invoke();
 
         Debug.Log(
             $"{gameObject.name} attacked {targetHealth.name}"

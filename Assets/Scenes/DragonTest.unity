@@ -258,7 +258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossTestHUD
   playerHealth: {fileID: 1017585664}
-  boss: {fileID: 1360713170}
+  bossObject: {fileID: 1360714170}
   bossName: Cinder Wyrm
 --- !u!4 &776254290
 Transform:
@@ -692,6 +692,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2a4c6f87ea1abb4fad7b2978ce630bd, type: 3}
+--- !u!1 &1360714170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4613977125755556725, guid: f2a4c6f87ea1abb4fad7b2978ce630bd, type: 3}
+  m_PrefabInstance: {fileID: 1360713169}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1360713170 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8391970930948450856, guid: f2a4c6f87ea1abb4fad7b2978ce630bd, type: 3}
