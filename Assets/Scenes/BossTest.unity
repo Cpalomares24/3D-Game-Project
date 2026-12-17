@@ -407,7 +407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossTestHUD
   playerHealth: {fileID: 1234799813}
-  boss: {fileID: 1627075587}
+  bossObject: {fileID: 1627076587}
 --- !u!4 &1284078884
 Transform:
   m_ObjectHideFlags: 0
@@ -480,6 +480,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d9e0650bceed0f4ba2e42dc9f3d2a29, type: 3}
+--- !u!1 &1627076587 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6578523981159748597, guid: 9d9e0650bceed0f4ba2e42dc9f3d2a29, type: 3}
+  m_PrefabInstance: {fileID: 1627075586}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1627075587 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8850200561349096252, guid: 9d9e0650bceed0f4ba2e42dc9f3d2a29, type: 3}
