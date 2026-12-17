@@ -12,6 +12,7 @@ public class BossFightIntegration : MonoBehaviour
 
     [Header("Capture Points")]
     [SerializeField] private CapturePoint[] capturePoints;
+    [SerializeField] private BossEncounterUI encounterUI;
 
     private bool bossPhaseStarted;
 
@@ -62,6 +63,9 @@ public class BossFightIntegration : MonoBehaviour
         bossSpawner.StartWaves();
 
         Debug.Log("Boss fight and reinforcements started.");
+
+        if (encounterUI != null)
+            encounterUI.SetBossHUDVisible(true);
     }
 
     private void HandleBossDefeated()
