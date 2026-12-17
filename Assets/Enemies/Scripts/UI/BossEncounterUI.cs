@@ -27,6 +27,8 @@ public class BossEncounterUI : MonoBehaviour
     [Header("Boss HUD Visibility")]
     [SerializeField] private GameObject bossHealthBarObject;
     [SerializeField] private GameObject bossHPTextObject;
+    [Header("Player Controls")]
+    [SerializeField] private PlayerLook playerLook;
 
     private bool gameEnded;
 
@@ -151,10 +153,15 @@ public class BossEncounterUI : MonoBehaviour
 
     private void FinishGame()
     {
+        // Stop camera movement and mouse recapture after the game ends.
+        if (playerLook != null)
+            playerLook.enabled = false;
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0f;
     }
+
     public void SetBossHUDVisible(bool visible)
     {
         if (bossHealthBarObject != null)

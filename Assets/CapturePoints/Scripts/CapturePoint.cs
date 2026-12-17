@@ -29,6 +29,9 @@ public class CapturePoint : MonoBehaviour
     // Returns true after enemies permanently destroy this point.
     public bool IsDestroyed => isDestroyed;
 
+    // Lets the HUD know when the player is inside this point.
+    public bool IsPlayerInZone => playerInZone;
+
     // Returns capture progress from 0 to 1.
     public float CaptureProgress
     {
@@ -119,6 +122,15 @@ public class CapturePoint : MonoBehaviour
 
         isCaptured = true;
         captureTimer = captureTimeRequired;
+        // Restore the point to full health after a successful capture.
+        Health pointHealth = GetComponent<Health>();
+
+        if (pointHealth != null && !pointHealth.IsDead)
+        {
+            pointHealth.Heal(
+                pointHealth.MaxHealth - pointHealth.CurrentHealth
+            );
+        }
 
         UnityEngine.Debug.Log(
             $"{name}: Capture point captured."

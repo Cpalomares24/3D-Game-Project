@@ -15,6 +15,8 @@ public class BossFightIntegration : MonoBehaviour
     [SerializeField] private BossEncounterUI encounterUI;
 
     private bool bossPhaseStarted;
+    // Allows the HUD to check whether the boss fight has started.
+    public bool BossPhaseStarted => bossPhaseStarted;
 
     // Both boss controllers implement IBoss.
     private IBoss ActiveBoss => boss;
